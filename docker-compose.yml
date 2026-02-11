@@ -1,0 +1,45 @@
+# =============================================================================
+# docker-compose.yml for TANGRAM-II
+#
+# Usage:
+#   Build:   docker compose build
+#   Run:     docker compose run --rm tangram2
+#   GUI:     docker compose run --rm tangram2-gui
+#
+# For GUI (X11 forwarding), first run on host:
+#   xhost +local:docker
+# =============================================================================
+
+services:
+  # ----- CLI / headless mode -----
+  tangram2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tangram2
+    stdin_open: true
+    tty: true
+    volumes:
+      # Mount a working directory for your models
+      - ./workdir:/home/tangram/workdir
+    working_dir: /home/tangram/workdir
+
+  # ----- GUI mode (X11 forwarding) -----
+  tangram2-gui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tangram2-gui
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      # X11 socket for GUI forwarding
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Persist X authority
+      - ${HOME}/.Xauthority:/home/tangram/.Xauthority:ro
+      # Working directory for models
+      - ./workdir:/home/tangram/workdir
+    working_dir: /home/tangram/workdir
+    network_mode: host

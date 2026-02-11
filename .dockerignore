@@ -1,0 +1,27 @@
+# Build artifacts (only in build output dirs)
+*.o
+*.lo
+.libs/
+.deps/
+
+# Autotools generated files
+autom4te.cache/
+config.cache
+config.log
+config.status
+stamp-h1
+
+# Docker files (don't send to build context recursively)
+Dockerfile
+docker-compose.yml
+
+# Version control
+.git
+.gitignore
+.svn
+
+# IDE / Editor files
+.vscode/
+*.swp
+*.swo
+*~
