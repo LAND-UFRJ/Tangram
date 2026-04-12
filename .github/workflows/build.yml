@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y autoconf automake bison \
-            default-jdk flex gcc g++ gnuplot \
+            default-jdk flex g++ gnuplot \
             libtool libxaw7-dev libreadline-dev \
             tgif xterm\
             
@@ -46,7 +46,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           brew install autoconf automake bison flex \
-            gnuplot gcc g++ libtool make openjdk readline tgif xterm
+            gnuplot g++ libtool make openjdk readline tgif xterm
           brew install --cask xquartz
           echo "/usr/local/opt/make/libexec/gnubin" >> $GITHUB_PATH
           echo "$(brew --prefix bison)/bin" >> $GITHUB_PATH
