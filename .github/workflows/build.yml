@@ -65,8 +65,8 @@ jobs:
 
       - name: Configure (macOS)
         if: runner.os == 'macOS'
-        run: |
-         sh ./configure --without-mtkgui
+        run: | 
+         sh ./configure CFLAGS="-std=gnu17" --without-mtkgui
 
       - name: Configure (Linux)
         if: runner.os == 'Linux'
