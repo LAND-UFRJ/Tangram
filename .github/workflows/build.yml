@@ -41,12 +41,13 @@ jobs:
       - name: Set up Homebrew with caching
         if: runner.os == 'macOS'
         uses: Homebrew/actions/setup-homebrew@master
-        
+      
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
         run: |
+          # GCC 14 is the last version supporting K&R syntax
           brew install autoconf automake bison flex \
-            gnuplot gcc libtool make openjdk readline tgif xterm
+            gnuplot libtool gcc@14 make openjdk readline tgif xterm
           brew install --cask xquartz
           echo "/usr/local/opt/make/libexec/gnubin" >> $GITHUB_PATH
           echo "$(brew --prefix bison)/bin" >> $GITHUB_PATH
@@ -66,8 +67,7 @@ jobs:
       - name: Configure (macOS)
         if: runner.os == 'macOS'
         run: | 
-         sh ./configure \ 
-           CFLAGS="-std=gnu17" \ 
+         sh ./configure \
            --without-mtkgui
         # CXXFLAGS="-std=gnu++17" \
 
