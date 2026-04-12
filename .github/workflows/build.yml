@@ -53,6 +53,7 @@ jobs:
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
           echo "$(brew --prefix qtbase)/bin" >> $GITHUB_PATH
           echo "QTDIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
+          echo "QT_DIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
 
       - name: Print out QTDIR
         if: runner.os == 'macOS'
@@ -65,8 +66,8 @@ jobs:
 
           echo "===="
           
-          echo $QT_DIR
-          echo $QTDIR
+          echo "QT_DIR = $QT_DIR"
+          echo "QTDIR = $QTDIR"
           
       # --- Build ---------
       
