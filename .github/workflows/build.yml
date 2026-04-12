@@ -17,14 +17,16 @@ jobs:
           - os: macos-latest
             deps_cmd: |
               brew install autoconf automake libtool bison flex \
-              openjdk gnuplot readline temurin
+                openjdk gnuplot readline temurin tgif
               brew install --cask xquartz
+
           # - os: windows-latest
           #   deps_cmd: |
           #     choco install -y winflexbison3 gnuplot temurin make
           #     vcpkg install readline:x64-windows
 
           # os: [ubuntu-latest] # , macos-latest]
+
     runs-on: ${{ matrix.os }}
 
     steps:
