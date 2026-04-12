@@ -7,7 +7,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
+          # - os: ubuntu-latest
           - os: macos-latest
 
           # - os: windows-latest
@@ -57,10 +57,16 @@ jobs:
       - name: Print out QTDIR
         if: runner.os == 'macOS'
         run: |
-          echo $GITHUB_ENV
-          echo $GITHUB_PATH
-          echo $QTDIR
+          echo "=== GITHUB_ENV contents ==="
+          cat $GITHUB_ENV
+
+          echo "=== GITHUB_PATH contents ==="
+          cat $GITHUB_PATH
+
+          echo "===="
+          
           echo $QT_DIR
+          echo $QTDIR
           
       # --- Build ---------
       
