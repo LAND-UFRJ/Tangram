@@ -56,7 +56,11 @@ jobs:
 
       - name: Print out QTDIR
         if: runner.os == 'macOS'
-        run: echo $QTDIR
+        run: |
+          echo $GITHUB_ENV
+          echo $GITHUB_PATH
+          echo $QTDIR
+          echo $QT_DIR
           
       # --- Build ---------
       
