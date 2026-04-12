@@ -54,23 +54,6 @@ jobs:
           echo "$(brew --prefix qtbase)/bin" >> $GITHUB_PATH
           echo "QTDIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
           echo "QT_DIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
-
-      - name: Print out QTDIR
-        if: runner.os == 'macOS'
-        run: |
-          echo "=== GITHUB_ENV contents ==="
-          cat $GITHUB_ENV || echo "(empty)"
-
-          echo "=== GITHUB_PATH contents ==="
-          cat $GITHUB_PATH || echo "(empty)
-
-          echo "===="
-          
-          echo "QT_DIR = $QT_DIR"
-          echo "QTDIR = $QTDIR"
-
-          echo "=== Resolved PATH ==="
-          echo $PATH | tr ':' '\n'   # prints each PATH entry on its own line
           
       # --- Build ---------
       
@@ -81,7 +64,10 @@ jobs:
 
       - name: Configure (macOS)
         if: runner.os == 'macOS'
-        run: sh ./configure
+        run: |
+         echo "QT_DIR = $QT_DIR"
+         echo "QTDIR = $QTDIR"
+         sh ./configure
 
       - name: Configure (Linux)
         if: runner.os == 'Linux'
