@@ -67,8 +67,10 @@ jobs:
       - name: Configure (macOS)
         if: runner.os == 'macOS'
         run: | 
-         sh ./configure \
-           --without-mtkgui
+          export CC=$(brew --prefix gcc@14)/bin/gcc-14
+          export CXX=$(brew --prefix gcc@14)/bin/g++-14
+          sh ./configure \
+            --without-mtkgui
         # CXXFLAGS="-std=gnu++17" \
 
       - name: Configure (Linux)
