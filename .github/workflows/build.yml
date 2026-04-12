@@ -7,7 +7,7 @@ jobs:
     strategy:
       matrix:
         include:
-          # - os: ubuntu-latest
+          - os: ubuntu-latest
           - os: macos-latest
 
           # - os: windows-latest
@@ -51,9 +51,9 @@ jobs:
           echo "$(brew --prefix bison)/bin" >> $GITHUB_PATH
           echo "$(brew --prefix flex)/bin" >> $GITHUB_PATH
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
-          echo "$(brew --prefix qtbase)/bin" >> $GITHUB_PATH
-          echo "QTDIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
-          echo "QT_DIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
+          # echo "$(brew --prefix qtbase)/bin" >> $GITHUB_PATH
+          # echo "QTDIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
+          # echo "QT_DIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
           
       # --- Build ---------
       
@@ -65,9 +65,7 @@ jobs:
       - name: Configure (macOS)
         if: runner.os == 'macOS'
         run: |
-         echo "QT_DIR = $QT_DIR"
-         echo "QTDIR = $QTDIR"
-         sh ./configure
+         sh ./configure --without-mtkgui
 
       - name: Configure (Linux)
         if: runner.os == 'Linux'
