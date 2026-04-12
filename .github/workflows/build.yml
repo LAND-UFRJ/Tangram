@@ -8,53 +8,54 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            deps_cmd: |
-              sudo apt-get update
-              sudo apt-get install -y autoconf automake bison \
-                default-jdk flex g++ gnuplot \
-                libtool libxaw7-dev libreadline-dev \
-                tgif xterm\
-
           - os: macos-latest
-            deps_cmd: |
-              brew install autoconf automake bison flex \
-                gnuplot libtool make openjdk readline tgif xterm qt
-              brew install --cask xquartz
+            
 
           # - os: windows-latest
           #   deps_cmd: |
           #     choco install -y winflexbison3 gnuplot temurin make
           #     vcpkg install readline:x64-windows
 
-          # os: [ubuntu-latest] # , macos-latest]
-
     runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
+      
+      # -- Linux dependencies ---------
+      - name: Cache apt packages
+        if: runner.os == 'Linux'
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-${{ hashFiles('.github/apt-packages.txt') }}
 
-      - name: Install dependencies
-        run: ${{ matrix.deps_cmd }}
-        shell: bash
-
-      - name: Install GNU make on macOS
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake bison \
+            default-jdk flex g++ gnuplot \
+            libtool libxaw7-dev libreadline-dev \
+            tgif xterm\
+            
+      # -- macOS dependencies --------
+      - name: Set up Homebrew with caching
+        if: runner.os == 'macOS'
+        uses: Homebrew/actions/setup-homebrew@master
+      - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
         run: |
-          brew install make
+          brew install autoconf automake bison flex \
+            gnuplot libtool make openjdk readline tgif xterm qt
+          brew install --cask xquartz
           echo "/usr/local/opt/make/libexec/gnubin" >> $GITHUB_PATH
-
-      - name: Fix bison and flex paths on macOS
-        if: runner.os == 'macOS'
-        run: |
           echo "/usr/local/opt/bison/bin" >> $GITHUB_PATH
           echo "/usr/local/opt/flex/bin"  >> $GITHUB_PATH
-      
-      - name: Set QTDIR (macOS)
-        if: runner.os == 'macOS'
-        run: |
           echo "QTDIR=$(brew --prefix qt)" >> $GITHUB_ENV
           echo "$(brew --prefix qt)/bin"   >> $GITHUB_PATH
-
+          
+      # --- Build ---------
+      
       - name: Autotools
         run: |
           autoupdate
@@ -62,7 +63,7 @@ jobs:
 
       - name: Configure (macOS)
         if: runner.os == 'macOS'
-        run: sh ./configure $(brew --prefix qt)
+        run: sh ./configure
 
       - name: Configure (Linux)
         if: runner.os == 'Linux'
