@@ -13,12 +13,12 @@ jobs:
               sudo apt-get install -y autoconf automake bison \
                 default-jdk flex g++ gnuplot \
                 libtool libxaw7-dev libreadline-dev \
-                tgif xterm \
+                tgif xterm\
 
           - os: macos-latest
             deps_cmd: |
               brew install autoconf automake bison flex \
-                gnuplot libtool make openjdk readline tgif xterm
+                gnuplot libtool make openjdk readline tgif xterm qt
               brew install --cask xquartz
 
           # - os: windows-latest
