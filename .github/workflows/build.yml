@@ -35,6 +35,7 @@ jobs:
 
       - name: Configure
         run: |
+          autoupdate
           sh autotools.sh
           ./configure --without-mtkgui
 
