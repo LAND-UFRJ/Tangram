@@ -55,11 +55,6 @@ jobs:
           echo "QTDIR=$(brew --prefix qt)" >> $GITHUB_ENV
           echo "$(brew --prefix qt)/bin"   >> $GITHUB_PATH
 
-      - name: Set QTDIR (Linux)
-        if: runner.os == 'Linux'
-        run: |
-          echo "QTDIR=/usr/lib/x86_64-linux-gnu/qt6" >> $GITHUB_ENV
-
       - name: Autotools
         run: |
           autoupdate
