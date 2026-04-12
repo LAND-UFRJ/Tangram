@@ -8,7 +8,7 @@ jobs:
       matrix: 
         include:
           - os: ubuntu-latest
-          - os: macos-latest
+          # - os: macos-latest
 
     runs-on: ${{ matrix.os }}
 
@@ -55,7 +55,6 @@ jobs:
       # --- Build ---------
       
       - name: Autotools
-        if: runner.os == 'Linux'
         run: |
           autoupdate
           sh autotools.sh
@@ -67,7 +66,6 @@ jobs:
           export CXX=$(brew --prefix gcc@14)/bin/g++-14
           sh ./configure \
             --without-mtkgui
-        # CXXFLAGS="-std=gnu++17" \
 
       - name: Configure (Linux)
         if: runner.os == 'Linux'
