@@ -58,8 +58,8 @@ jobs:
         if: runner.os == 'macOS'
         run: sh ./configure
 
-      - name: Configure (Ubuntu)
-        if: runner.os == 'ubuntu'
+      - name: Configure (Linux)
+        if: runner.os == 'Linux'
         run: sh ./configure --without-mtkgui
 
       - name: Build
@@ -70,8 +70,3 @@ jobs:
 
       - name: Install
         run: sudo make install
-
-      - name: Dist Clean
-        run: |
-          sudo make distclean
-          ls
