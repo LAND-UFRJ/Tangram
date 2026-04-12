@@ -9,7 +9,6 @@ jobs:
         include:
           - os: ubuntu-latest
           - os: macos-latest
-            
 
           # - os: windows-latest
           #   deps_cmd: |
@@ -22,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       
       # -- Linux dependencies ---------
-      - name: Cache apt packages
+      - name: Set up apt with caching
         if: runner.os == 'Linux'
         uses: actions/cache@v4
         with:
@@ -42,17 +41,18 @@ jobs:
       - name: Set up Homebrew with caching
         if: runner.os == 'macOS'
         uses: Homebrew/actions/setup-homebrew@master
+        
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
         run: |
           brew install autoconf automake bison flex \
-            gnuplot libtool make openjdk readline tgif xterm qt
+            gnuplot libtool make openjdk readline tgif xterm
           brew install --cask xquartz
           echo "$(brew --prefix bison)/bin" >> $GITHUB_PATH
           echo "$(brew --prefix flex)/bin" >> $GITHUB_PATH
-          echo "$(brew --prefix qt)/bin" >> $GITHUB_PATH
           echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
-          echo "QTDIR=$(brew --prefix qt)" >> $GITHUB_ENV
+          echo "$(brew --prefix qt-base)/bin" >> $GITHUB_PATH
+          echo "QTDIR=$(brew --prefix qt-base)" >> $GITHUB_ENV
 
       - name: Print out QTDIR
         if: runner.os == 'macOS'
