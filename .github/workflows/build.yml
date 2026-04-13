@@ -1,0 +1,81 @@
+name: Build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    strategy:
+      matrix: 
+        include:
+          - os: ubuntu-latest
+          # - os: macos-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+      
+      # -- Linux dependencies ---------
+      - name: Set up apt with caching
+        if: runner.os == 'Linux'
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-${{ hashFiles('.github/apt-packages.txt') }}
+          
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake bison \
+            default-jdk flex gcc g++ gnuplot \
+            libtool libxaw7-dev libreadline-dev \
+            tgif xterm\
+            
+      # -- macOS dependencies --------
+      - name: Set up Homebrew with caching
+        if: runner.os == 'macOS'
+        uses: Homebrew/actions/setup-homebrew@master
+      
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          # GCC 14 is the last version supporting K&R syntax
+          brew install autoconf automake bison flex \
+            gnuplot libtool gcc@14 make openjdk readline tgif xterm
+          brew install --cask xquartz
+          echo "/usr/local/opt/make/libexec/gnubin" >> $GITHUB_PATH
+          echo "$(brew --prefix bison)/bin" >> $GITHUB_PATH
+          echo "$(brew --prefix flex)/bin" >> $GITHUB_PATH
+          echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
+          # echo "$(brew --prefix qtbase)/bin" >> $GITHUB_PATH
+          # echo "QTDIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
+          # echo "QT_DIR=$(brew --prefix qtbase)" >> $GITHUB_ENV
+          
+      # --- Build ---------
+      
+      - name: Autotools
+        run: |
+          autoupdate
+          sh autotools.sh
+
+      - name: Configure (macOS)
+        if: runner.os == 'macOS'
+        run: | 
+          export CC=$(brew --prefix gcc@14)/bin/gcc-14
+          export CXX=$(brew --prefix gcc@14)/bin/g++-14
+          sh ./configure \
+            --without-mtkgui
+
+      - name: Configure (Linux)
+        if: runner.os == 'Linux'
+        run: sh ./configure --without-mtkgui
+
+      - name: Build
+        run: make
+
+      - name: Check
+        run: make check
+
+      - name: Install
+        run: sudo make install
